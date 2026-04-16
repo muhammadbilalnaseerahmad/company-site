@@ -1,0 +1,42 @@
+.portfolio__hero {
+  background: var(--gradient-hero);
+}
+
+.portfolio__list {
+  background: var(--space-dark);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.portfolio-card {
+  background: var(--space-card);
+  border-radius: 14px;
+  padding: 1.75rem;
+  border: 1px solid var(--space-border);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.85);
+}
+
+.portfolio-card__stack {
+  font-size: 0.85rem;
+  color: var(--sirius-cyan);
+  margin-bottom: 0.75rem;
+}
+
+.portfolio__cta {
+  text-align: center;
+  border-top: 1px solid var(--space-border);
+  padding-top: 2rem;
+}
+

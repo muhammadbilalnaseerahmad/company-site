@@ -1,0 +1,25 @@
+.legal__hero {
+  background: var(--gradient-hero);
+}
+
+.legal__body {
+  background: var(--space-dark);
+}
+
+.legal__content {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.legal__updated {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.legal__content h2 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+

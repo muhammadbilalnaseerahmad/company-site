@@ -1,0 +1,169 @@
+/* SiriusLogics – Sirius-themed cosmic UI */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --space-deep: #050810;
+  --space-dark: #0a0e1a;
+  --space-mid: #0f1629;
+  --space-card: #141c33;
+  --space-border: #1e2a4a;
+  --sirius-cyan: #00d4ff;
+  --sirius-blue: #3b82f6;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --gradient-hero: linear-gradient(135deg, #050810 0%, #0f1629 40%, #1e1b4b 100%);
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --container: min(1200px, 92vw);
+  --section-pad: clamp(3rem, 8vw, 6rem);
+  --header-h: 72px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  background: var(--space-deep);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--sirius-cyan);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #e0f2fe;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0 0 0.5em;
+}
+
+p {
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
+/* Floating galaxy / starfield background */
+.starfield {
+  position: relative;
+  overflow: hidden;
+}
+
+.starfield::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 50px 160px, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(2px 2px at 90px 40px, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(2px 2px at 130px 80px, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 220px 220px;
+  opacity: 0.55;
+  pointer-events: none;
+  animation: starfield-drift 28s linear infinite;
+}
+
+.starfield::after {
+  content: '';
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  left: -10%;
+  top: -20%;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(0, 212, 255, 0.18), transparent 65%),
+    radial-gradient(ellipse 50% 35% at 70% 60%, rgba(129, 140, 248, 0.16), transparent 65%),
+    radial-gradient(ellipse 40% 30% at 40% 90%, rgba(59, 130, 246, 0.18), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: galaxy-float 32s ease-in-out infinite alternate;
+}
+
+@keyframes starfield-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-80px, 60px, 0); }
+  100% { transform: translate3d(-140px, -20px, 0); }
+}
+
+@keyframes galaxy-float {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-20px, -10px, 0) rotate(6deg); }
+  100% { transform: translate3d(10px, 15px, 0) rotate(-4deg); }
+}
+
+.container {
+  width: var(--container);
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--sirius-cyan), var(--sirius-blue));
+  color: #020617;
+  box-shadow: 0 10px 45px rgba(0, 212, 255, 0.5);
+}
+
+.btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 60px rgba(0, 212, 255, 0.65);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--sirius-cyan);
+  color: var(--sirius-cyan);
+}
+
+.page-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-head p {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
